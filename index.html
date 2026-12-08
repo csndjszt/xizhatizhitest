@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17111f">
+<meta name="description" content="测试你的吸渣体质 · 恋爱体质研究所：25道生活化小题，11种体质结局，鉴定你身上藏着几种「渣磁铁」。">
+<title>测试你的吸渣体质 · 恋爱体质研究所</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%2324152e'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23cf5578' font-family='serif' font-weight='700'%3E渣%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#17111f;
+  --card:#241a33;
+  --card2:#2c2040;
+  --ink:#f0e6f2;
+  --ink-soft:#b9a6c9;
+  --ink-faint:#9c8aa8;
+  --rose:#cf5578;
+  --rose-deep:#a83a5e;
+  --rose-text:#e9a9bd;
+  --gold:#b8862c;
+  --gold-soft:rgba(184,134,44,.4);
+  --line:rgba(233,169,189,.22);
+  --line-faint:rgba(233,169,189,.13);
+  --serif:"Songti SC","Noto Serif SC","STSong","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(1000px 520px at 50% -10%, rgba(207,85,120,.20), transparent 60%),
+    radial-gradient(760px 480px at 108% 108%, rgba(138,95,184,.16), transparent 58%),
+    radial-gradient(760px 480px at -8% 108%, rgba(207,85,120,.10), transparent 58%),
+    var(--bg);
+  min-height:100vh;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(233,169,189,.07) 1px, transparent 1.6px);
+  background-size:26px 26px;
+}
+/* ---------- 背景装饰 ---------- */
+.rose{position:fixed;top:0;z-index:1;pointer-events:none;transform-origin:top center}
+.rose.l{left:5vw;animation:sway 5.4s ease-in-out infinite}
+.rose.r{right:5vw;animation:sway 5.4s ease-in-out 1.5s infinite reverse}
+@media (max-width:640px){.rose{width:42px}.rose.l{left:3vw}.rose.r{right:3vw}}
+@keyframes sway{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+.fw{position:fixed;border-radius:50%;pointer-events:none;z-index:0;opacity:0;
+  background:radial-gradient(circle, rgba(233,169,189,.30), rgba(207,85,120,.16) 42%, transparent 68%)}
+.fw1{width:280px;height:280px;left:6%;top:12%}
+.fw2{width:220px;height:220px;right:8%;top:26%}
+.fw3{width:300px;height:300px;left:12%;bottom:8%}
+body.result-active .fw1{animation:fwGlow 3s ease-out .2s infinite}
+body.result-active .fw2{animation:fwGlow 3s ease-out 1s infinite}
+body.result-active .fw3{animation:fwGlow 3s ease-out 1.8s infinite}
+@keyframes fwGlow{0%{opacity:0;transform:scale(.55)}18%{opacity:.9}55%{opacity:.28;transform:scale(1.06)}100%{opacity:0;transform:scale(1.14)}}
+/* ---------- 页面骨架 ---------- */
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:18px 18px calc(26px + env(safe-area-inset-bottom))}
+.page{display:none}
+.page.active{display:block;animation:pageIn .45s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* ---------- 首页 ---------- */
+.home{text-align:center;padding-top:34px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;letter-spacing:2px;
+  color:var(--rose-text);background:rgba(207,85,120,.10);border:1px solid var(--line);
+  border-radius:999px;padding:6px 16px}
+.home-frame{margin:26px auto 0;max-width:400px;position:relative;padding:30px 18px 26px;
+  border:1px solid var(--line);border-radius:6px;
+  background:linear-gradient(180deg,rgba(44,32,64,.85),rgba(36,26,51,.65))}
+.home-frame::before,.home-frame::after{content:"";position:absolute;width:18px;height:18px;border:2.5px solid var(--rose)}
+.home-frame::before{top:-2px;left:-2px;border-right:none;border-bottom:none;border-radius:4px 0 0 0}
+.home-frame::after{bottom:-2px;right:-2px;border-left:none;border-top:none;border-radius:0 0 4px 0}
+h1{font-family:var(--serif);font-weight:700;color:var(--ink);font-size:34px;line-height:1.4;letter-spacing:1px;text-shadow:0 0 24px rgba(207,85,120,.35)}
+h1 .accent{color:var(--rose-text)}
+.home-sub{margin-top:14px;color:var(--ink-soft);font-size:14.5px}
+.rose-div{display:flex;align-items:center;gap:10px;margin:16px auto 0;max-width:230px;color:var(--gold)}
+.rose-div::before,.rose-div::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft));}
+.rose-div::after{background:linear-gradient(90deg,var(--gold-soft),transparent)}
+.rose-div span{font-size:12px;letter-spacing:4px;color:var(--rose-text)}
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{font-size:12.5px;color:var(--ink-soft);background:rgba(44,32,64,.8);border:1px solid var(--line-faint);border-radius:999px;padding:5px 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;
+  font-family:var(--sans);font-weight:600;letter-spacing:1px;user-select:none}
+.btn-main{margin-top:26px;background:linear-gradient(180deg,#d96088,var(--rose) 55%,var(--rose-deep));color:#fff0f4;
+  font-size:17px;padding:15px 40px;border-radius:999px;box-shadow:0 10px 24px rgba(207,85,120,.32), inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-main:active{transform:translateY(1px) scale(.985)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink-soft);font-size:14px;padding:10px 22px;border-radius:999px;margin-top:14px}
+.btn-ghost:active{background:rgba(207,85,120,.10)}
+.home-note{margin-top:22px;font-size:12px;color:var(--ink-faint);line-height:1.8}
+/* ---------- 答题页 ---------- */
+.quiz-top{position:sticky;top:0;z-index:6;padding:12px 2px 10px;
+  background:linear-gradient(180deg,var(--bg) 82%,rgba(23,17,31,0));}
+.qt-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qt-num{font-family:var(--serif);font-size:15px;color:var(--ink);letter-spacing:1px}
+.qt-num b{color:var(--rose-text);font-size:19px}
+.qtag{font-size:12px;color:var(--rose-text);background:rgba(207,85,120,.10);border:1px solid var(--line);border-radius:999px;padding:3px 12px;letter-spacing:1px}
+.track{margin-top:10px;height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--rose));transition:width .35s ease}
+.qcard{position:relative;margin-top:14px;background:var(--card);border:1px solid var(--line-faint);border-radius:18px;
+  padding:24px 18px 20px;box-shadow:0 8px 26px rgba(0,0,0,.35);overflow:hidden}
+.qcard::after{content:attr(data-num);position:absolute;top:-12px;right:2px;font-family:var(--serif);font-weight:700;
+  font-size:78px;color:rgba(233,169,189,.09);line-height:1;pointer-events:none}
+.qtext{font-size:17px;font-weight:600;line-height:1.65;letter-spacing:.3px}
+.opts{margin-top:16px}
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;cursor:pointer;
+  background:var(--card2);border:1.5px solid var(--line-faint);border-radius:13px;padding:13px 14px;margin-top:10px;
+  font-family:var(--sans);font-size:15px;color:var(--ink);line-height:1.55;
+  transition:border-color .18s,background .18s,transform .18s,box-shadow .18s;animation:fadeUp .4s ease both}
+.opt:nth-child(1){animation-delay:.03s}.opt:nth-child(2){animation-delay:.08s}.opt:nth-child(3){animation-delay:.13s}.opt:nth-child(4){animation-delay:.18s}
+.opt .key{flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(207,85,120,.12);color:var(--rose-text);font-size:12px;display:grid;place-items:center;font-weight:600;transition:.18s}
+.opt:hover{border-color:var(--rose);transform:translateY(-1px)}
+.opt.sel{border-color:var(--rose);background:rgba(207,85,120,.14);box-shadow:inset 0 0 0 1px var(--rose)}
+.opt.sel .key{background:var(--rose);border-color:var(--rose);color:#fff0f4}
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.btn-nav{font-size:14.5px;padding:12px 26px;border-radius:999px}
+.btn-prev{background:var(--card2);border:1.5px solid var(--line-faint);color:var(--ink-soft)}
+.btn-prev:disabled{opacity:.4;cursor:default}
+.btn-next{background:linear-gradient(180deg,#d96088,var(--rose) 55%,var(--rose-deep));border:none;color:#fff0f4;
+  font-weight:600;padding:12px 30px;box-shadow:0 6px 16px rgba(207,85,120,.26)}
+.btn-next:disabled{filter:grayscale(.45);opacity:.6;cursor:default}
+.qhint{text-align:center;font-size:12.5px;color:var(--rose-text);min-height:18px;margin-top:10px;opacity:0;transition:opacity .2s}
+.qhint.show{opacity:1;animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* ---------- 生成页 ---------- */
+.gen{text-align:center;padding-top:16vh}
+.seal-wrap{position:relative;width:110px;height:110px;margin:0 auto;display:grid;place-items:center}
+.seal-ring{position:absolute;inset:0;border:2px dashed var(--gold-soft);border-radius:50%;animation:spin 6s linear infinite}
+.seal{width:78px;height:78px;border:3px solid var(--rose);border-radius:16px;display:grid;place-items:center;
+  color:var(--rose-text);font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:2px;
+  animation:sealPulse 1.6s ease-in-out infinite;background:rgba(36,26,51,.9)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sealPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.gen-lines{margin-top:30px;font-size:15px;color:var(--ink-soft);min-height:26px;letter-spacing:1px}
+.gen-lines span{display:inline-block;animation:fadeUp .5s ease both}
+/* ---------- 结果页 ---------- */
+.share-card{position:relative;max-width:430px;margin:10px auto 0;background:var(--card);
+  border:1px solid var(--line-faint);border-radius:22px;padding:0 20px 24px;overflow:hidden;
+  box-shadow:0 14px 44px rgba(0,0,0,.45)}
+.share-card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(233,169,189,.28);border-radius:16px;pointer-events:none}
+.rc-band{margin:0 -20px 4px;background:linear-gradient(120deg,var(--rose-deep),var(--rose) 55%,#d96088);
+  color:#ffe9f0;text-align:center;font-size:12.5px;letter-spacing:3px;padding:10px 12px}
+.rc-stamp{position:absolute;top:46px;right:14px;transform:rotate(12deg);border:2px solid var(--rose);color:var(--rose-text);
+  font-family:var(--serif);font-weight:700;font-size:14px;letter-spacing:2px;border-radius:8px;padding:5px 8px;
+  background:rgba(36,26,51,.9);box-shadow:0 2px 8px rgba(0,0,0,.3);animation:stampIn .5s cubic-bezier(.2,1.6,.4,1) .35s both}
+@keyframes stampIn{from{opacity:0;transform:rotate(12deg) scale(1.9)}to{opacity:1;transform:rotate(12deg) scale(1)}}
+.rc-anim{opacity:0;animation:fadeUp .55s ease both;animation-delay:var(--d,0s)}
+.rc-eyebrow{text-align:center;font-size:12px;color:var(--ink-faint);letter-spacing:3px;margin-top:18px}
+.rc-name{text-align:center;font-family:var(--serif);font-weight:700;font-size:29px;color:var(--ink);
+  line-height:1.4;letter-spacing:1px;margin-top:6px;text-shadow:0 0 22px rgba(207,85,120,.3)}
+.rc-quote{text-align:center;font-family:var(--serif);font-size:14.5px;color:var(--rose-text);margin-top:10px;line-height:1.7}
+.rc-quote::before{content:"「";color:var(--gold);margin-right:2px}
+.rc-quote::after{content:"」";color:var(--gold);margin-left:2px}
+.rc-sub{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.rc-sub .s{font-size:12px;color:var(--ink-soft);background:rgba(44,32,64,.85);border:1px solid var(--line-faint);border-radius:999px;padding:4px 12px}
+.rc-sub .s b{color:var(--rose-text)}
+.rc-sec-title{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:15.5px;color:var(--ink);letter-spacing:1px;margin-top:20px}
+.rc-sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line-faint),transparent)}
+.rc-sec p{font-size:13.8px;color:var(--ink-soft);line-height:1.85;margin-top:8px;text-align:justify}
+.rc-sec p b{color:var(--rose-text)}
+.panel{margin-top:6px}
+@media (min-width:720px){.panel{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;align-items:center}}
+.radar-box{text-align:center;padding:6px 0 0}
+.radar-box svg{width:min(252px,66vw);height:auto}
+.radar-data{transform-origin:50% 50%;animation:radarIn .8s cubic-bezier(.2,.9,.3,1.2) .45s both}
+@keyframes radarIn{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:scale(1)}}
+.bars{list-style:none;margin-top:14px}
+@media (min-width:720px){.bars{margin-top:0}}
+.bar-row{margin-top:11px;transition:background .15s;border-radius:8px}
+.bar-row:hover{background:rgba(233,169,189,.06)}
+.bar-label{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-soft)}
+.bar-label .nm{font-weight:600;color:var(--ink)}
+.bar-label .top-badge{font-size:10px;color:#1a1224;background:var(--gold);border-radius:999px;padding:1px 7px;letter-spacing:1px}
+.bar-track{margin-top:4px;height:9px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar-track i{display:block;height:100%;width:0;border-radius:0 5px 5px 0;background:var(--rose);
+  transition:width .8s cubic-bezier(.25,.9,.3,1);transition-delay:var(--bd,0s)}
+.bar-val{font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--ink-faint)}
+.rc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rc-tags .tag{font-size:12px;color:var(--rose-text);background:rgba(207,85,120,.08);border:1px solid rgba(207,85,120,.35);border-radius:999px;padding:4px 12px}
+.rc-lucky{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--ink-soft)}
+.rc-lucky .dot{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.rc-ritual{margin-top:14px;background:rgba(184,134,44,.10);border:1px dashed var(--gold-soft);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink-soft);line-height:1.8}
+.rc-ritual b{color:var(--rose-text);font-family:var(--serif);letter-spacing:1px}
+.rc-foot{text-align:center;margin-top:24px;padding-top:14px;border-top:1px solid var(--line-faint);font-size:11.5px;color:var(--ink-faint);line-height:1.9}
+.rc-foot .big{font-family:var(--serif);color:var(--ink-soft);letter-spacing:2px;font-size:13px}
+.result-actions{display:flex;flex-direction:column;align-items:center;margin-top:22px}
+.preview-tag{display:none;text-align:center;margin-top:10px;font-size:11px;color:var(--ink-faint)}
+.preview-tag.show{display:block}
+#confetti-canvas{position:fixed;inset:0;z-index:40;pointer-events:none}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg class="rose l" viewBox="0 0 60 100" aria-hidden="true">
+  <path d="M30 14 C38 14 44 22 42 30 C46 34 44 42 38 44 C40 50 34 56 30 54 C26 56 20 50 22 44 C16 42 14 34 18 30 C16 22 22 14 30 14 Z" fill="none" stroke="#cf5578" stroke-width="1.6"/>
+  <path d="M30 22 C35 24 36 30 33 34 C35 38 32 42 30 42 C28 42 25 38 27 34 C24 30 25 24 30 22 Z" fill="rgba(207,85,120,.28)" stroke="#cf5578" stroke-width="1.2"/>
+  <path d="M30 54 C31 68 30 82 29 96" stroke="#cf5578" stroke-width="1.6" fill="none"/>
+  <path d="M29 66 C36 64 40 58 39 54 C33 54 30 60 29 66 Z" fill="rgba(207,85,120,.22)" stroke="#cf5578" stroke-width="1.2"/>
+  <path d="M29 80 C22 78 19 71 20 67 C26 68 29 74 29 80 Z" fill="rgba(207,85,120,.22)" stroke="#cf5578" stroke-width="1.2"/>
+  <path d="M30 74 L33 71 M29 88 L26 85" stroke="#cf5578" stroke-width="1.6"/>
+</svg>
+<svg class="rose r" viewBox="0 0 60 100" aria-hidden="true">
+  <path d="M30 14 C38 14 44 22 42 30 C46 34 44 42 38 44 C40 50 34 56 30 54 C26 56 20 50 22 44 C16 42 14 34 18 30 C16 22 22 14 30 14 Z" fill="none" stroke="#cf5578" stroke-width="1.6"/>
+  <path d="M30 22 C35 24 36 30 33 34 C35 38 32 42 30 42 C28 42 25 38 27 34 C24 30 25 24 30 22 Z" fill="rgba(207,85,120,.28)" stroke="#cf5578" stroke-width="1.2"/>
+  <path d="M30 54 C31 68 30 82 29 96" stroke="#cf5578" stroke-width="1.6" fill="none"/>
+  <path d="M29 66 C36 64 40 58 39 54 C33 54 30 60 29 66 Z" fill="rgba(207,85,120,.22)" stroke="#cf5578" stroke-width="1.2"/>
+  <path d="M29 80 C22 78 19 71 20 67 C26 68 29 74 29 80 Z" fill="rgba(207,85,120,.22)" stroke="#cf5578" stroke-width="1.2"/>
+  <path d="M30 74 L33 71 M29 88 L26 85" stroke="#cf5578" stroke-width="1.6"/>
+</svg>
+<div class="fw fw1"></div><div class="fw fw2"></div><div class="fw fw3"></div>
+
+<main id="app">
+
+  <!-- 首页 -->
+  <section id="page-home" class="page home active">
+    <div class="badge">🌹 恋爱体质研究所 · 趣味鉴定</div>
+    <div class="home-frame">
+      <h1>测试你的<br><span class="accent">吸渣体质</span></h1>
+      <div class="rose-div"><span>体质鉴定</span></div>
+      <p class="home-sub">不看你的过往战绩，只测你的隐藏设定——<br>25道日常小题，鉴定你身上藏着几种「渣磁铁」。</p>
+    </div>
+    <div class="chips">
+      <span class="chip">25 题</span>
+      <span class="chip">约 3 分钟</span>
+      <span class="chip">11 种体质结局</span>
+    </div>
+    <button class="btn btn-main" id="btnStart">开始鉴定 🌹</button>
+    <div><button class="btn btn-ghost" id="btnContinue" style="display:none"></button></div>
+    <p class="home-note">纯趣味测试 · 娱乐为主 · 不构成任何情感建议<br>答案只保存在你自己的设备上</p>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="page-quiz" class="page">
+    <div class="quiz-top">
+      <div class="qt-row">
+        <div class="qt-num">第 <b id="qtCur">1</b><span style="color:var(--ink-faint)"> / 25 题</span></div>
+        <div class="qtag" id="qTag">暧昧期</div>
+      </div>
+      <div class="track"><i id="trackFill"></i></div>
+    </div>
+    <div class="qcard" id="qCard" data-num="Q1">
+      <div id="qBox"></div>
+    </div>
+    <div class="qnav">
+      <button class="btn btn-nav btn-prev" id="btnPrev">← 上一题</button>
+      <button class="btn btn-nav btn-next" id="btnNext" disabled>下一题 →</button>
+    </div>
+    <div class="qhint" id="qHint">先选一个选项再继续哦 ~</div>
+  </section>
+
+  <!-- 生成页 -->
+  <section id="page-gen" class="page gen">
+    <div class="seal-wrap">
+      <div class="seal-ring"></div>
+      <div class="seal">鉴定</div>
+    </div>
+    <div class="gen-lines"><span id="genText">正在扫描你的恋爱磁场…</span></div>
+  </section>
+
+  <!-- 结果页 -->
+  <section id="page-result" class="page">
+    <div class="share-card" id="resultCard"></div>
+    <div class="preview-tag" id="previewTag">预览模式：当前结果由链接参数指定，非真实作答</div>
+    <div class="result-actions">
+      <button class="btn btn-main" id="btnRetake" style="margin-top:0">🔄 再测一次，换个体质</button>
+    </div>
+  </section>
+
+</main>
+
+<canvas id="confetti-canvas"></canvas>
+
+<script>
+/*==QUIZ-DATA-START==*/
+const DIM_ORDER = ['S','F','C','T','G','L','X'];
+const DIMS = {
+  S:{name:'心软度', short:'心软'},
+  F:{name:'滤镜度', short:'滤镜'},
+  C:{name:'黏人度', short:'黏人'},
+  T:{name:'猎奇度', short:'猎奇'},
+  G:{name:'付出度', short:'付出'},
+  L:{name:'自省度', short:'自省'},
+  X:{name:'清醒值', short:'清醒'}
+};
+const QUESTIONS = [
+  {tag:'暧昧期', q:'对方深夜发来一句「睡了吗」，你——', opts:[
+    {t:'秒回「没睡，怎么了」，总怕ta一个人扛着', d:'S'},
+    {t:'已经开始脑补ta为什么深夜找你', d:'F'},
+    {t:'纠结多久回复才显得不黏人', d:'C'},
+    {t:'先翻一眼：ta白天找过我有几次', d:'X'}
+  ]},
+  {tag:'暧昧期', q:'心动对象条件「有点复杂」（年龄差大 / 刚分手 / 异地），你——', opts:[
+    {t:'爱能克服一切，先谈了再说', d:'F'},
+    {t:'别人不敢碰的才够刺激', d:'T'},
+    {t:'这么好的条件怎么会轮到我，先怀疑一下', d:'L'},
+    {t:'没关系，我可以多付出一点去弥合', d:'G'}
+  ]},
+  {tag:'暧昧期', q:'对方若即若离、忽冷忽热，你——', opts:[
+    {t:'忍不住多发几条消息试探', d:'C'},
+    {t:'先反思是不是我哪里做错了', d:'L'},
+    {t:'忽冷忽热才上头，稳稳的我反而不心动', d:'T'},
+    {t:'直接问清楚，冷暴力不是我的菜', d:'X'}
+  ]},
+  {tag:'暧昧期', q:'朋友提醒你「这人风评不太好」，你——', opts:[
+    {t:'万一是别人误会ta呢', d:'S'},
+    {t:'风评是数据，我必须参考', d:'X'},
+    {t:'但ta对我很好的呀，你们不懂', d:'F'},
+    {t:'有点风评才有挑战性', d:'T'}
+  ]},
+  {tag:'暧昧期', q:'暧昧期收到一份惊喜礼物，你的第一反应——', opts:[
+    {t:'天呐ta是不是喜欢我，都想到以后了', d:'F'},
+    {t:'欠了人情，赶紧琢磨回什么礼', d:'G'},
+    {t:'开始焦虑：我们到底算什么关系', d:'C'},
+    {t:'被戳中，好感度直接拉满', d:'S'}
+  ]},
+  {tag:'恋爱进行时', q:'对方已读不回半天，你——', opts:[
+    {t:'控制不住地反复看手机', d:'C'},
+    {t:'猜自己是不是哪句话惹到ta了', d:'L'},
+    {t:'该干嘛干嘛，晚点回就晚点', d:'X'},
+    {t:'脑补ta在忙什么，顺手写篇小作文', d:'F'}
+  ]},
+  {tag:'恋爱进行时', q:'发现对方和前任还有联系，你——', opts:[
+    {t:'当面摊开谈，边界必须讲清', d:'X'},
+    {t:'听完解释就心软算了', d:'S'},
+    {t:'又气又上头，控制欲大爆发', d:'T'},
+    {t:'先怀疑是不是我不够好', d:'L'}
+  ]},
+  {tag:'恋爱进行时', q:'生日 / 纪念日ta忘了，你——', opts:[
+    {t:'算了算了，ta最近挺忙的', d:'S'},
+    {t:'难过一整天，默默等ta想起来', d:'C'},
+    {t:'直说失望，日子该过还得过', d:'G'},
+    {t:'忘就忘了吧，是不是我也不太在意这些日子', d:'L'}
+  ]},
+  {tag:'恋爱进行时', q:'对方情绪低落找你哭诉，你——', opts:[
+    {t:'心都碎了，恨不得替ta疼', d:'S'},
+    {t:'陪归陪，但不过度卷入', d:'X'},
+    {t:'觉得ta好脆弱好让人心疼，更爱了', d:'F'},
+    {t:'立刻开始规划怎么帮ta解决问题', d:'G'}
+  ]},
+  {tag:'恋爱进行时', q:'ta当着你的面夸了别人一句，你——', opts:[
+    {t:'会酸，想要同款夸夸', d:'C'},
+    {t:'回去脑补一晚上：ta什么时候也这么夸我', d:'F'},
+    {t:'夸呗，正常社交而已', d:'X'},
+    {t:'有点兴奋：有竞争者了', d:'T'}
+  ]},
+  {tag:'吵架冷战', q:'吵架时对方先说了狠话，你——', opts:[
+    {t:'事后反复回味那句话，是不是真的', d:'L'},
+    {t:'坚持不到半夜就想去和好', d:'C'},
+    {t:'冷静之后摊开聊狠话背后的问题', d:'X'},
+    {t:'ta一低头我就原谅了', d:'S'}
+  ]},
+  {tag:'吵架冷战', q:'冷战最考验你的环节是——', opts:[
+    {t:'一条消息不回，我就开始崩溃', d:'C'},
+    {t:'破冰方式是主动做一堆事讨好', d:'G'},
+    {t:'冷战第三天就想：是不是我太不懂事了', d:'L'},
+    {t:'冷战的拉扯反而让我上头', d:'T'}
+  ]},
+  {tag:'吵架冷战', q:'对方哭着道歉（明明错在ta），你——', opts:[
+    {t:'心软当场原谅，抱抱', d:'S'},
+    {t:'接受道歉，但底线还是要立', d:'X'},
+    {t:'反过来让步：其实我也有不对', d:'L'},
+    {t:'觉得ta好爱我才哭成这样', d:'F'}
+  ]},
+  {tag:'吵架冷战', q:'对方要求你改掉某个习惯，你——', opts:[
+    {t:'好，我改……（怕不改ta就不爱我了）', d:'C'},
+    {t:'只要ta开心，改！', d:'G'},
+    {t:'会怀疑：是不是我本来就不好', d:'L'},
+    {t:'越让我改我越有点逆反上头', d:'T'}
+  ]},
+  {tag:'吵架冷战', q:'恋爱里你最怕哪种时刻——', opts:[
+    {t:'怕ta突然变冷淡', d:'C'},
+    {t:'怕看到ta眼里的失望', d:'S'},
+    {t:'怕自己配不上这段感情', d:'L'},
+    {t:'都不怕，我就怕日子过得太平淡', d:'T'}
+  ]},
+  {tag:'分手复盘', q:'分手后的第一晚，你——', opts:[
+    {t:'疯狂翻聊天记录，翻到天亮', d:'C'},
+    {t:'复盘自己到底哪里不够好', d:'L'},
+    {t:'收拾情绪，把「下阶段计划」列出来', d:'X'},
+    {t:'还在等ta回头的信息', d:'F'}
+  ]},
+  {tag:'分手复盘', q:'渣方回头求复合，你——', opts:[
+    {t:'ta都哭了，再给一次机会吧', d:'S'},
+    {t:'历史问题没解决=历史重演，拒绝', d:'X'},
+    {t:'又爱又恨的拉扯，很容易答应', d:'T'},
+    {t:'反复想：是不是我真不值得更好的', d:'L'}
+  ]},
+  {tag:'分手复盘', q:'朋友恋爱被渣，找你哭，你——', opts:[
+    {t:'帮ta列红旗清单，理性拆招', d:'X'},
+    {t:'跟着一起哭，最后劝和', d:'S'},
+    {t:'「别怕，我陪你熬过去」', d:'G'},
+    {t:'完全共情：「但ta之前对你多好啊」', d:'F'}
+  ]},
+  {tag:'分手复盘', q:'复盘上一段感情，你会——', opts:[
+    {t:'反复想「如果我当时再好一点」', d:'L'},
+    {t:'提炼教训，写进择偶标准', d:'X'},
+    {t:'只记得ta的好，坏的都原谅了', d:'S'},
+    {t:'有点怀念那种心跳加速的感觉', d:'T'}
+  ]},
+  {tag:'分手复盘', q:'新恋情开始前，你会——', opts:[
+    {t:'慢慢来，先看人品再动心', d:'X'},
+    {t:'心动第一名，条件往后排', d:'F'},
+    {t:'想着这次我一定加倍对ta好', d:'G'},
+    {t:'直接想确认关系，先求个安心', d:'C'}
+  ]},
+  {tag:'恋爱日常', q:'你手机里关注最多的感情内容是——', opts:[
+    {t:'偶像剧名场面、言情小说金句', d:'F'},
+    {t:'「怎么做才算好对象」的攻略，狂记笔记', d:'G'},
+    {t:'极限拉扯、追爱火葬场，最上头', d:'T'},
+    {t:'恋爱日常vlog，看了就羡慕', d:'C'}
+  ]},
+  {tag:'恋爱日常', q:'朋友对你恋爱风格的一句锐评——', opts:[
+    {t:'「就爱那种别人搞不定的」', d:'T'},
+    {t:'「你太好了，谁都能拿捏你」', d:'S'},
+    {t:'「你比谁都拎得清」', d:'X'},
+    {t:'「你谈恋爱像养孩子」', d:'G'}
+  ]},
+  {tag:'恋爱日常', q:'你的恋爱信条最接近哪句——', opts:[
+    {t:'爱是付出，我问心无愧就行', d:'G'},
+    {t:'爱要轰轰烈烈，不留遗憾', d:'F'},
+    {t:'只要够真诚，就能感化一切', d:'S'},
+    {t:'我要多包容，少添麻烦', d:'L'}
+  ]},
+  {tag:'恋爱日常', q:'如果把感情比作一场比赛，你的角色是——', opts:[
+    {t:'裁判，总在复盘自己哪里犯规', d:'L'},
+    {t:'冒险家，专挑难走的路线', d:'T'},
+    {t:'后勤部长，包办一切保障', d:'G'},
+    {t:'要被牵着才能跑的选手', d:'C'}
+  ]},
+  {tag:'恋爱日常', q:'给你的恋爱体质送一个词——', opts:[
+    {t:'刺激', d:'T'},
+    {t:'心软', d:'S'},
+    {t:'上头', d:'F'},
+    {t:'值得', d:'G'}
+  ]}
+];
+const SCRIPTS = {
+  S:{ name:'心软神体质', emoji:'❤️‍🩹', demo:['S'],
+    quote:'你的心软，不该成为别人的通行证。',
+    reason:'你的「{d1}」冲到 {p1}%，全场最高——吵架先低头、道歉就原谅、见不得对方可怜。你的温柔配置拉满，但也最容易被有心人当软柿子捏。副线「{d2}」（{p2}%）偶尔抢戏，主旋律还是那两个字：心软。',
+    adv:'心软的本质是高共情＋善良——这是稀缺天赋，只是你把它配给了不识货的人。请继续心软，但把额度留给值得的人。',
+    egg:'2027年你会遇到一个第一眼普通、但对你极好的人——心软的神这次终于软对了地方。',
+    tags:['心软的神','原谅体质','温柔炸弹'],
+    color:'#e9a9bd', colorName:'樱粉',
+    ritual:'把「道歉」和「改变」分开记分：道歉不加分，行为改变才加分。'},
+  F:{ name:'滤镜恋爱体质', emoji:'🎬', demo:['F'],
+    quote:'你不是爱上谁，你是爱上了自己脑补的那部剧。',
+    reason:'你的「{d1}」拿到 {p1}%——对方一句晚安，你能脑补出八十集连续剧。恋爱体验感满分，但也最容易把「人设」当成「本人」。副线「{d2}」（{p2}%）负责给你递糖。',
+    adv:'你的想象力与浪漫能力是顶级配置：选对人，你就是最会把日子过成偶像剧的人——氛围感这块你拿捏得死死的。',
+    egg:'2027年你脑补过的某个「剧情」，会以更好的版本真实上演——记得回来对一下，是不是这一条。',
+    tags:['脑补大片','上头冠军','浪漫天花板'],
+    color:'#b48ad4', colorName:'星紫',
+    ritual:'少听台词，多看行动——语言免费，行动才收费。'},
+  C:{ name:'小猫体质', emoji:'🐱', demo:['C'],
+    quote:'黏人从来不是病，没遇到给安全感的人才是。',
+    reason:'你的「{d1}」冲到 {p1}%——需要高频确认、怕被冷落，一条已读不回能让你把聊天记录重放十遍。你的爱浓度很高，只是安全感的阀门握在别人手里。副线「{d2}」（{p2}%）在旁边轻轻加压。',
+    adv:'你对感情专注、感知细腻，安全感给足的时候，你的「黏」是最萌属性。你缺的从来不是爱，是一个稳定的回应系统。',
+    egg:'2027年那个秒回你、主动报备、出差也带礼物的人会出现——到时候你会发现，自己的黏人变成了撒娇。',
+    tags:['秒回救星','安全感充值','撒娇大师'],
+    color:'#8fb8d8', colorName:'雾蓝',
+    ritual:'把「确认ta爱我」的次数，换成「确认我今天开心吗」。'},
+  T:{ name:'飞蛾体质', emoji:'🦋', demo:['T'],
+    quote:'稳稳的幸福留不住你，你偏爱带风的。',
+    reason:'你的「{d1}」拿到 {p1}%，全场最高——忽冷忽热才上头，稳稳的反而无感。你要的是情感浓度，不是安稳日子。这一设定很酷，但也最费心。副线「{d2}」（{p2}%）负责给你加戏。',
+    adv:'你胆量大、体验欲强、情感浓度高——普通人的恋爱在你这儿是白开水。选对人，你就是最有趣的那个伴侣，没有之一。',
+    egg:'2027年那个「看起来最危险」的人出现时，你会在最后一刻发现：真正上头的，是把日子过出花的那位。',
+    tags:['心跳缺失症','危险浪漫','上头大师'],
+    color:'#e08a5a', colorName:'熔岩橙',
+    ritual:'区分「心跳加速」和「心动」：让你心慌的不一定是爱情，可能是警报。'},
+  G:{ name:'付出型体质', emoji:'🫶', demo:['G'],
+    quote:'你把爱当存款，却总忘了给自己留余额。',
+    reason:'你的「{d1}」以 {p1}% 领跑——用付出换爱、不敢开口要、把ta的事永远排在前面。你是恋爱里的暖心后勤，只是很少问自己一句：那我呢？副线「{d2}」（{p2}%）偶尔提醒你，也容易带着你继续卷。',
+    adv:'照顾型人格是硬通货：被你爱着的人幸福感拉满。你的付出能力是稀缺品，缺的只是配得上它的收款人。',
+    egg:'2027年你会第一次开口说「这次换你来」——然后发现，好的感情真的会接住你。',
+    tags:['付出冠军','不敢索取','暖心后勤'],
+    color:'#d9b98a', colorName:'奶杏',
+    ritual:'每次付出前问一句：如果永远不会被回报，我还愿意吗？'},
+  L:{ name:'先自省体质', emoji:'🪞', demo:['L'],
+    quote:'被伤了之后，你第一反应竟然是检讨自己。',
+    reason:'你的「{d1}」拿到 {p1}%——被伤害的第一反应是检讨自己，配得感余额常年不足。你成长快、内耗也快，明明不是你的锅，却总想先背下来。副线「{d2}」（{p2}%）负责在你自我怀疑时递刀。',
+    adv:'自省力强＝成长速度极快，而且你极少甩锅给别人。把这份清醒分一半给自己，你会变成最难被PUA的人。',
+    egg:'2027年某一天你会突然想通：那些「我的问题」，其实一直是「ta的问题」。',
+    tags:['自我检讨','配得感充值','高成长性'],
+    color:'#9dd0c4', colorName:'薄荷青',
+    ritual:'吵架后列两张清单：「我的问题」和「对方的问题」，不许只写一张。'},
+  X:{ name:'人间清醒体质', emoji:'🧊', demo:['X'],
+    quote:'渣渣千千万，绕着你的预警走。',
+    reason:'你的「{d1}」拿到 {p1}%，全场最高——红旗识别器常年开着：忽冷忽热？穿。画大饼？穿。贬低打压？秒穿。你不是吸渣体质，你是渣渣绕道体质。副线「{d2}」（{p2}%）是你的辅助技能位。',
+    adv:'你自带雷达：拧巴的、撒谎的、打压式的，在你这儿都活不过三集。你是朋友圈的「恋爱参谋长」，请务必继续营业。',
+    egg:'2027年你帮朋友识破的那个「完美人设」，会让整个朋友圈少哭一个星期。',
+    tags:['红旗雷达','止损及时','反PUA体质'],
+    color:'#a8d8e8', colorName:'冰川蓝',
+    ritual:'继续保持「感觉不对就求证」——你的直觉不是多疑，是雷达。'},
+  SAINT:{ name:'圣母心体质', emoji:'😇', demo:['S','G'], combo:['S','G'],
+    quote:'你负责心软和付出，对方负责得寸进尺？醒醒，剧本该换了。',
+    reason:'「{d1}」{p1}% ×「{d2}」{p2}%——心软＋付出双满级：一边说着「算了」，一边加倍对ta好。你是恋爱里的慈善家，但慈善家的账户也该设止损线。',
+    adv:'共情＋奉献双满级，你是那种能让人瞬间破防的温暖存在。只是善良需要长牙齿——你的好，要留给识货的。',
+    egg:'2027年你会在第N次原谅之前突然刹车——就那一下，你整年的剧情都会改写。',
+    tags:['善良有牙','双满级温柔','心软神本神'],
+    color:'#f0c9d8', colorName:'圣光粉',
+    ritual:'设一条「原谅上限」：同一个错误，两次封顶，第三次走人。'},
+  IDOL:{ name:'偶像剧女主体质', emoji:'💞', demo:['F','C'], combo:['F','C'],
+    quote:'你带着八十集剧本入座，就差一个靠谱的男主角。',
+    reason:'「{d1}」{p1}% ×「{d2}」{p2}%——滤镜＋黏人双高：脑补剧情、追着要安全感，偶像剧女主的标配设定全齐了，就差一个不辜负剧本的人。',
+    adv:'情感浓度＋想象力顶级，你是恋爱氛围感天花板。你缺的不是爱，是一个能接住戏的对手戏演员。',
+    egg:'2027年你追的那部剧里的桥段，会以更好的版本发生在你身上——这次的男主，不换人。',
+    tags:['氛围感天花板','为爱发电','女主剧本'],
+    color:'#e8b8d8', colorName:'粉紫',
+    ritual:'遇到「像男主」的人先冷静三集——第一集就心动的，通常活不到大结局。'},
+  GAME:{ name:'危险游戏体质', emoji:'🎲', demo:['T','L'], combo:['T','L'],
+    quote:'明知道是火，你还是想伸手试一试。',
+    reason:'「{d1}」{p1}% ×「{d2}」{p2}%——猎奇＋自省双高：越危险越上头，受了伤先检讨自己，然后继续下一局。你是唯一一个「痛过就会升级」的体质。',
+    adv:'情感浓度极高＋复盘能力也强——每个坑你都记笔记。别人的学费白交，你的学费都在升级，这是危险体质里最值钱的技能。',
+    egg:'2027年你会发现「危险」开始让你觉得无聊——恭喜，这是体质升级的前兆。',
+    tags:['越伤越勇','学费都值了','浓度天花板'],
+    color:'#d4696e', colorName:'深玫瑰',
+    ritual:'把「ta为什么让我心动」换成「ta让我付出了什么」——第二问才是答案。'},
+  BAL:{ name:'六边形体质', emoji:'🛡️', demo:[], hidden:true,
+    quote:'什么体质都沾一点，什么渣都啃不动你。',
+    reason:'你的七个维度均衡得像开了比例挂，最高的「{d1}」也只领先一点点——上头时知道自己在干嘛，受伤时知道是谁的锅，止损时下得去手。',
+    adv:'均衡＝最强适应力：甜的时候比谁都甜，醒的时候比谁都醒。你的恋爱防御力是全方位的，没有明显漏洞。',
+    egg:'2027年你的爱情关键词是「刚好」——刚刚好的心动，刚刚好的清醒，刚刚好的那个人。',
+    tags:['六边形战士','可盐可甜','百毒不侵预备役'],
+    color:'#cdd8e0', colorName:'银白',
+    ritual:'你唯一要防的是「我绝不恋爱脑」的自信——偶尔上头，也是甜的。'}
+};
+const COMBOS = [
+  {pair:['S','G'], key:'SAINT'},
+  {pair:['F','C'], key:'IDOL'},
+  {pair:['T','L'], key:'GAME'}
+];
+function scoreAnswers(answers){
+  const pts = {}, maxs = {};
+  DIM_ORDER.forEach(k=>{ pts[k]=0; maxs[k]=0; });
+  QUESTIONS.forEach((q,i)=>{
+    q.opts.forEach(o=>{ maxs[o.d]++; });
+    const a = answers[i];
+    if(a!=null && q.opts[a]) pts[q.opts[a].d]++;
+  });
+  const norm = {};
+  DIM_ORDER.forEach(k=>{ norm[k] = Math.round(30 + 70*pts[k]/maxs[k]); });
+  const order = DIM_ORDER.slice().sort((a,b)=>
+    norm[b]-norm[a] || pts[b]-pts[a] || DIM_ORDER.indexOf(a)-DIM_ORDER.indexOf(b));
+  return {pts, maxs, norm, order};
+}
+function pickScript(res){
+  const n = res.norm, o = res.order;
+  if(n[o[0]] - n[o[3]] <= 4) return 'BAL'; /* 隐藏款：七维近乎全平 */
+  if(n[o[0]] - n[o[1]] <= 6){
+    for(const c of COMBOS){
+      if(c.pair.includes(o[0]) && c.pair.includes(o[1])) return c.key;
+    }
+  }
+  return o[0];
+}
+/*==QUIZ-DATA-END==*/
+
+/* ---------- UI 逻辑 ---------- */
+(function(){
+  const $ = id => document.getElementById(id);
+  const TOTAL = QUESTIONS.length;
+  const STORAGE_KEY = 'xizha_v1';
+  const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const state = { idx:0, answers:new Array(TOTAL).fill(null), timer:null, screen:'home' };
+
+  function store(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({idx:state.idx, answers:state.answers})); }catch(e){}
+  }
+  function restore(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return null;
+      const d = JSON.parse(raw);
+      if(!d || !Array.isArray(d.answers) || d.answers.length!==TOTAL) return null;
+      return d;
+    }catch(e){ return null; }
+  }
+
+  function go(screen){
+    state.screen = screen;
+    ['page-home','page-quiz','page-gen','page-result'].forEach(id=>$(id).classList.remove('active'));
+    $('page-'+screen).classList.add('active');
+    document.body.classList.toggle('result-active', screen==='result');
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- 答题 ---------- */
+  function renderQuestion(){
+    const i = state.idx, q = QUESTIONS[i];
+    $('qtCur').textContent = i+1;
+    $('qTag').textContent = q.tag;
+    $('qCard').setAttribute('data-num','Q'+(i+1));
+    const letters = ['A','B','C','D'];
+    $('qBox').innerHTML =
+      '<div class="qtext">'+q.q+'</div>'+
+      '<div class="opts" id="qOpts">'+ q.opts.map((o,j)=>
+        '<button type="button" class="opt'+(state.answers[i]===j?' sel':'')+'" data-i="'+j+'">'+
+        '<span class="key">'+(state.answers[i]===j?'✓':letters[j])+'</span>'+
+        '<span>'+o.t+'</span></button>'
+      ).join('') +'</div>';
+    const answered = state.answers[i]!=null;
+    $('btnNext').disabled = !answered;
+    $('btnNext').textContent = i===TOTAL-1 ? '生成鉴定报告 ✨' : '下一题 →';
+    $('btnPrev').disabled = i===0;
+    $('qHint').classList.remove('show');
+    const pct = ((i + (answered?1:0)) / TOTAL) * 100;
+    requestAnimationFrame(()=>{ $('trackFill').style.width = pct+'%'; });
+  }
+
+  function selectOpt(j){
+    const i = state.idx;
+    state.answers[i] = j; store();
+    const opts = $('qOpts').children;
+    const letters = ['A','B','C','D'];
+    for(let k=0;k<opts.length;k++){
+      const on = k===j;
+      opts[k].classList.toggle('sel', on);
+      opts[k].querySelector('.key').textContent = on ? '✓' : letters[k];
+    }
+    $('btnNext').disabled = false;
+    $('qHint').classList.remove('show');
+    $('trackFill').style.width = ((i+1)/TOTAL*100)+'%';
+    if(state.timer) clearTimeout(state.timer);
+    state.timer = setTimeout(()=>{ state.timer=null; advance(); }, 320);
+  }
+
+  function advance(){
+    if(state.idx < TOTAL-1){
+      state.idx++; store(); renderQuestion();
+    }else{
+      finish();
+    }
+  }
+
+  function finish(){
+    if(state.timer){ clearTimeout(state.timer); state.timer=null; }
+    go('gen');
+    const lines = ['正在扫描你的恋爱磁场…','正在比对 233 份渣样本…','鉴定报告打印中，请稍候…'];
+    let li = 0;
+    const g = $('genText');
+    const tick = setInterval(()=>{ li=(li+1)%lines.length; g.innerHTML=''; const s=document.createElement('span'); s.textContent=lines[li]; g.appendChild(s); }, 680);
+    setTimeout(()=>{ clearInterval(tick); showResult(scoreAnswers(state.answers), null); }, 1800);
+  }
+
+  /* ---------- 结果 ---------- */
+  function demoRes(key){
+    const demo = SCRIPTS[key].demo || [];
+    const norm = {};
+    DIM_ORDER.forEach((k,i)=>{ norm[k] = demo.includes(k) ? 96 - demo.indexOf(k)*2 : 55 - i*2; });
+    const order = DIM_ORDER.slice().sort((a,b)=> norm[b]-norm[a]);
+    const maxs = {}; DIM_ORDER.forEach(k=> maxs[k]=15);
+    return {pts:null, maxs, norm, order, demo:true};
+  }
+
+  function fillTokens(tpl, res, key){
+    const o = res.order;
+    return tpl
+      .replace(/\{d1\}/g, DIMS[o[0]].name).replace(/\{p1\}/g, res.norm[o[0]])
+      .replace(/\{d2\}/g, DIMS[o[1]].name).replace(/\{p2\}/g, res.norm[o[1]]);
+  }
+
+  function radarSVG(res){
+    const CX=120, CY=118, R=86;
+    const pt = (i,r)=>{
+      const ang = (-90 + i*360/7) * Math.PI/180;
+      return [CX + r*Math.cos(ang), CY + r*Math.sin(ang)];
+    };
+    const ring = f => DIM_ORDER.map((_,i)=> pt(i,R*f).map(v=>v.toFixed(1)).join(',')).join(' ');
+    let s = '<svg viewBox="0 0 240 244" role="img" aria-label="七个体质维度得分雷达图">';
+    [1,.66,.33].forEach(f=>{ s += '<polygon points="'+ring(f)+'" fill="none" stroke="rgba(233,169,189,.16)" stroke-width="1"/>'; });
+    DIM_ORDER.forEach((k,i)=>{
+      const [x,y]=pt(i,R);
+      s += '<line x1="'+CX+'" y1="'+CY+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="rgba(233,169,189,.16)" stroke-width="1"/>';
+    });
+    const data = DIM_ORDER.map((k,i)=>{
+      const r = R * Math.max(res.norm[k],8)/100;
+      const [x,y]=pt(i,r);
+      return {k, x, y};
+    });
+    s += '<g class="radar-data"><polygon points="'+data.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')+
+      '" fill="rgba(207,85,120,.24)" stroke="#cf5578" stroke-width="2" stroke-linejoin="round"/>';
+    data.forEach(p=>{
+      s += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4" fill="#cf5578" stroke="#241a33" stroke-width="2"/>';
+    });
+    s += '</g>';
+    DIM_ORDER.forEach((k,i)=>{
+      const [x,y]=pt(i,R+17);
+      const c = Math.cos((-90 + i*360/7) * Math.PI/180);
+      const anchor = Math.abs(c)<0.35 ? 'middle' : (c>0?'start':'end');
+      const dy = (i===0?0:4);
+      s += '<text x="'+x.toFixed(1)+'" y="'+(y+dy).toFixed(1)+'" text-anchor="'+anchor+'" font-size="11" fill="#b9a6c9" font-family="PingFang SC, sans-serif">'+DIMS[k].short+
+        ' <tspan fill="#f0e6f2" font-weight="600">'+res.norm[k]+'</tspan></text>';
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function barsHTML(res){
+    const sorted = DIM_ORDER.slice().sort((a,b)=> res.norm[b]-res.norm[a] || DIM_ORDER.indexOf(a)-DIM_ORDER.indexOf(b));
+    const topKey = sorted[0];
+    return '<ul class="bars">'+ sorted.map((k,i)=>{
+      const pct = res.norm[k];
+      const raw = res.pts ? ' · '+res.pts[k]+'/'+res.maxs[k] : '';
+      const badge = k===topKey ? '<span class="top-badge">最高</span>' : '';
+      return '<li class="bar-row" title="'+DIMS[k].name+'：'+pct+'%'+raw+'">'+
+        '<div class="bar-label"><span class="nm">'+DIMS[k].name+'</span>'+badge+
+        '<span style="margin-left:auto" class="bar-val">'+pct+'%</span></div>'+
+        '<div class="bar-track"><i style="--bd:'+(i*0.06)+'s" data-w="'+pct+'"></i></div></li>';
+    }).join('') +'</ul>';
+  }
+
+  function showResult(res, forcedKey){
+    const key = forcedKey || pickScript(res);
+    const S = SCRIPTS[key];
+    const o = res.order;
+    const subKey = S.combo ? o[2] : o[1];
+    const subScript = SCRIPTS[subKey];
+    const reason = fillTokens(S.reason, res, key);
+    const sec = (emoji,title,body,d)=>(
+      '<div class="rc-sec rc-anim" style="--d:'+d+'s"><div class="rc-sec-title">'+emoji+' '+title+'</div><p>'+body+'</p></div>'
+    );
+    let html = '';
+    html += '<div class="rc-band">恋爱体质研究所 · 鉴定报告</div>';
+    html += '<div class="rc-stamp">已确诊</div>';
+    html += '<div class="rc-eyebrow rc-anim" style="--d:.05s">LOVE CONSTITUTION REPORT</div>';
+    html += '<div class="rc-name rc-anim" style="--d:.1s">'+S.emoji+' 《'+S.name+'》</div>';
+    html += '<div class="rc-quote rc-anim" style="--d:.18s">'+S.quote+'</div>';
+    if(S.combo){
+      html += '<div class="rc-sub rc-anim" style="--d:.24s"><span class="s">隐藏组合 · <b>'+DIMS[S.combo[0]].short+'×'+DIMS[S.combo[1]].short+'</b></span>'+
+        '<span class="s"><b>'+DIMS[S.combo[0]].short+' '+res.norm[S.combo[0]]+'%</b> × <b>'+DIMS[S.combo[1]].short+' '+res.norm[S.combo[1]]+'%</b></span></div>';
+    }else if(S.hidden){
+      html += '<div class="rc-sub rc-anim" style="--d:.24s"><span class="s">🛡️ 隐藏款体质</span><span class="s">最高维度 <b>'+DIMS[o[0]].short+' '+res.norm[o[0]]+'%</b></span></div>';
+    }else{
+      html += '<div class="rc-sub rc-anim" style="--d:.24s"><span class="s">主体质 <b>'+DIMS[o[0]].short+' '+res.norm[o[0]]+'%</b></span>'+
+        '<span class="s">副体质 《'+subScript.name+'》</span></div>';
+    }
+    html += '<div class="rc-sec rc-anim" style="--d:.3s"><div class="rc-sec-title">📊 你的吸渣雷达</div>'+
+      '<div class="panel"><div class="radar-box">'+radarSVG(res)+'</div>'+barsHTML(res)+'</div></div>';
+    html += sec('🔍','鉴定依据', reason, .38);
+    html += sec('✨','隐藏优势', S.adv, .46);
+    html += sec('🎁','2027彩蛋', S.egg, .54);
+    html += '<div class="rc-anim" style="--d:.62s"><div class="rc-sec-title">🏷️ 体质标签</div>'+
+      '<div class="rc-tags">'+S.tags.map(t=>'<span class="tag">#'+t+'</span>').join('')+'</div>'+
+      '<div class="rc-lucky"><span class="dot" style="background:'+S.color+'"></span>守护色：'+S.colorName+'</div>'+
+      '<div class="rc-ritual"><b>避渣锦囊：</b>'+S.ritual+'</div></div>';
+    html += '<div class="rc-foot rc-anim" style="--d:.7s"><div class="big">— 看清体质，是为了更好地避开坑 —</div>'+
+      '📸 截图这张报告，去小红书晒出你的体质<br>'+
+      '纯趣味测试，不构成情感建议；如果你正处在让你不舒服的关系里，请及时告诉信任的人，或寻求专业帮助</div>';
+    $('resultCard').innerHTML = html;
+    $('previewTag').classList.toggle('show', !!res.demo);
+    go('result');
+    requestAnimationFrame(()=> requestAnimationFrame(()=>{
+      $('resultCard').querySelectorAll('.bar-track i').forEach(el=>{ el.style.width = el.getAttribute('data-w')+'%'; });
+    }));
+    if(!REDUCED) confettiBurst();
+  }
+
+  /* ---------- 彩带 ---------- */
+  function confettiBurst(){
+    const cv = $('confetti-canvas'), ctx = cv.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio||1, 2);
+    cv.width = innerWidth*dpr; cv.height = innerHeight*dpr;
+    ctx.scale(dpr,dpr);
+    const colors = ['#cf5578','#e9a9bd','#b8862c','#8a5fb8','#f2e8f7'];
+    const parts = [];
+    for(let i=0;i<110;i++){
+      parts.push({
+        x: Math.random()*innerWidth, y: -20 - Math.random()*innerHeight*0.4,
+        w: 5+Math.random()*5, h: 8+Math.random()*7,
+        vy: 2.2+Math.random()*2.8, vx: -1+Math.random()*2,
+        rot: Math.random()*Math.PI*2, vr: -0.12+Math.random()*0.24,
+        c: colors[i%colors.length]
+      });
+    }
+    const t0 = performance.now();
+    (function frame(t){
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+      let alive = false;
+      parts.forEach(p=>{
+        p.y += p.vy; p.x += p.vx; p.rot += p.vr;
+        if(p.y < innerHeight+30) alive = true;
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.c; ctx.globalAlpha = .92;
+        ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+      });
+      if(alive && t-t0 < 4200) requestAnimationFrame(frame);
+      else ctx.clearRect(0,0,innerWidth,innerHeight);
+    })(t0);
+  }
+
+  /* ---------- 事件 ---------- */
+  $('qBox').addEventListener('click', e=>{
+    const btn = e.target.closest('.opt');
+    if(btn) selectOpt(+btn.getAttribute('data-i'));
+  });
+  $('btnNext').addEventListener('click', ()=>{
+    if(state.answers[state.idx]==null){
+      const h=$('qHint'); h.classList.remove('show'); void h.offsetWidth; h.classList.add('show');
+      return;
+    }
+    if(state.timer){ clearTimeout(state.timer); state.timer=null; }
+    advance();
+  });
+  $('btnPrev').addEventListener('click', ()=>{
+    if(state.timer){ clearTimeout(state.timer); state.timer=null; }
+    if(state.idx>0){ state.idx--; store(); renderQuestion(); }
+  });
+  document.addEventListener('keydown', e=>{
+    if(state.screen!=='quiz') return;
+    if(['1','2','3','4'].includes(e.key)) selectOpt(+e.key-1);
+    else if(e.key==='ArrowRight' && state.answers[state.idx]!=null) advance();
+    else if(e.key==='ArrowLeft' && state.idx>0){ state.idx--; store(); renderQuestion(); }
+  });
+  $('btnStart').addEventListener('click', ()=>{ state.idx=0; state.answers=new Array(TOTAL).fill(null); store(); go('quiz'); renderQuestion(); });
+  $('btnRetake').addEventListener('click', ()=>{
+    state.idx=0; state.answers=new Array(TOTAL).fill(null); store(); go('quiz'); renderQuestion();
+  });
+
+  /* ---------- 启动 ---------- */
+  (function init(){
+    const saved = restore();
+    if(saved && saved.idx>0 && saved.idx<TOTAL && saved.answers.some(a=>a!=null)){
+      const bc = $('btnContinue');
+      bc.style.display='';
+      bc.textContent = '📖 继续上次 · 做到第'+(saved.idx+1)+'题';
+      bc.addEventListener('click', ()=>{ state.idx=saved.idx; state.answers=saved.answers; go('quiz'); renderQuestion(); });
+    }
+    const rp = new URLSearchParams(location.search).get('r');
+    if(rp && SCRIPTS[rp]) showResult(demoRes(rp), rp);
+  })();
+})();
+</script>
+</body>
+</html>
